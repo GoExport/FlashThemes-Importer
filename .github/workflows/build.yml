@@ -85,3 +85,41 @@ jobs:
           path: FlashThemes-Importer-*
           archive: false
           if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && github.event.before == '45b12f6ec8f22086361eee33c9ba7af5c53d2f42')) && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download desktop packages
+        uses: actions/download-artifact@v8
+        with:
+          pattern: FlashThemes-Importer-*
+          merge-multiple: true
+          skip-decompress: true
+          path: packages
+
+      - name: Verify archives and publish
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          windows=FlashThemes-Importer-Windows-x64.zip
+          linux=FlashThemes-Importer-Linux-x64.tar.gz
+          unzip -tq "$windows"
+          tar -tzf "$linux" > /dev/null
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            TAG=v0.1.0
+            gh api --method POST "repos/$GH_REPO/git/refs" -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+          fi
+          gh release create "$TAG" "$windows" "$linux" --verify-tag \
+            --title "FlashThemes Importer $TAG" \
+            --notes "Download the Windows ZIP or Linux tar.gz below and extract the entire archive. Python and PyQt6 are included. Install FFmpeg separately for video prop conversion. Back up your Wrapper Offline 2.1.0 data before importing." \
+            --generate-notes

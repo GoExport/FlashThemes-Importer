@@ -13,7 +13,7 @@ A Python and PyQt6 desktop importer for [Wrapper Offline 2.1.0](https://github.c
 
 ## Download a desktop build
 
-Open [Build desktop apps](https://github.com/GoExport/FlashThemes-Importer/actions/workflows/build.yml), select a successful run and download the artifact for your operating system. Extract the entire archive. On Windows, open `FlashThemes-Importer.exe`. On macOS, open the app bundle. On Linux, run `./FlashThemes-Importer` inside the extracted folder.
+Download the Windows ZIP or Linux tar.gz from [the latest release](https://github.com/GoExport/FlashThemes-Importer/releases/latest). For development builds or optional macOS builds, open [Build desktop apps](https://github.com/GoExport/FlashThemes-Importer/actions/workflows/build.yml), select a successful run and download the artifact for your operating system. Extract the entire archive. On Windows, open `FlashThemes-Importer.exe`. On macOS, open the app bundle. On Linux, run `./FlashThemes-Importer` inside the extracted folder.
 
 These builds include Python and PyQt6. FFmpeg is optional and must be installed separately to convert video props. The builds have no publisher signature or Apple notarization. Windows and Linux build automatically on pushes to main or master, version tags and pull requests. To also build macOS, select **Run workflow** and check **Include macOS build**.
 
@@ -81,5 +81,7 @@ Every write creates a `FlashThemes-backup-*` folder inside the chosen data direc
 To undo a completed import immediately, close Wrapper, back up the current data folder and copy that run's `database.json` over `_SAVED/database.json`. This also rolls back any database edits made after that import. The newly created files can remain unreferenced. If removing them manually, check each path in `created.json` against the backup first. For an interrupted or failed import, that list records intended paths and may include files the importer did not create.
 
 ## Development
+
+Pushing a version tag such as `v0.2.0` triggers a GitHub Release after the Windows and Linux builds pass. The workflow verifies both archives and attaches them to the release. Branch pushes, pull requests and manual builds do not publish releases.
 
 Run `python -m unittest -v` for the synthetic test suite. The core reader, planner and writer live in `importer.py`. The desktop interface lives in `main.py`. Format references include Wrapper's [movie model](https://github.com/wrapper-offline/wrapper-offline/blob/v2.1.0/src/main/server/models/movie.ts), [asset model](https://github.com/wrapper-offline/wrapper-offline/blob/v2.1.0/src/main/server/models/asset.ts) and [movie parser](https://github.com/wrapper-offline/wrapper-offline/blob/v2.1.0/src/main/server/utils/movieParser.ts).
