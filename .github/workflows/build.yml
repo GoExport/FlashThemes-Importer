@@ -7,6 +7,11 @@ on:
   pull_request:
     branches: [main, master]
   workflow_dispatch:
+    inputs:
+      include_macos:
+        description: Include macOS build
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-15, ubuntu-24.04]
+        os: ${{ fromJSON(inputs.include_macos && '["windows-latest","ubuntu-24.04","macos-15"]' || '["windows-latest","ubuntu-24.04"]') }}
     env:
       QT_QPA_PLATFORM: offscreen
       PYTHONUTF8: '1'

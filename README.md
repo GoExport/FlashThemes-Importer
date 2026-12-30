@@ -15,7 +15,7 @@ A Python and PyQt6 desktop importer for [Wrapper Offline 2.1.0](https://github.c
 
 Open [Build desktop apps](https://github.com/GoExport/FlashThemes-Importer/actions/workflows/build.yml), select a successful run and download the artifact for your operating system. Extract the entire archive. On Windows, open `FlashThemes-Importer.exe`. On macOS, open the app bundle. On Linux, run `./FlashThemes-Importer` inside the extracted folder.
 
-These builds include Python and PyQt6. FFmpeg is optional and must be installed separately to convert video props. The builds have no publisher signature or Apple notarization. The workflow tests and packages the app on pushes to main or master, version tags, pull requests and manual runs.
+These builds include Python and PyQt6. FFmpeg is optional and must be installed separately to convert video props. The builds have no publisher signature or Apple notarization. Windows and Linux build automatically on pushes to main or master, version tags and pull requests. To also build macOS, select **Run workflow** and check **Include macOS build**.
 
 ## Windows quick start from source
 
