@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.zip
+_ASSETS/
+_SAVED/
+FlashThemes-backup-*/
+
+build/
+dist/
+*.spec
+*.tar.gz
